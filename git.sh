@@ -1,0 +1,29 @@
+#! /bin/bash
+
+repo_name=proj-ialr-endophyte-genomes
+
+# # Initialize repo
+# echo "# $repo_name" >> README.md
+# git init
+# git branch -M main
+git remote add origin https://github.com/jgwall/$repo_name.git
+# git push -u origin main
+
+# Add all script files
+find ./ | grep -i -e "\.sh$" -e "\.py$" -e "\.r$" | xargs -d "\n" git add
+
+# Add support files
+
+
+# Add key intermediate files
+
+# Add output SVGs
+
+# Remove any deleted/untracked files
+git add -u
+
+# Commit
+timestamp=`date`
+git commit -m "$timestamp $1"  # '$1' Includes any extra message typed on command line
+git push -u origin main
+
